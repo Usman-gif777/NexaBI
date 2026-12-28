@@ -1,0 +1,166 @@
+{
+  "suite": "mocked-oracle",
+  "metrics": {
+    "cases": 36,
+    "chat_cases": 30,
+    "generate_cases": 6,
+    "generation_success_rate": 1.0,
+    "valid_structured_output_rate": 1.0,
+    "field_mapping_accuracy": 1.0,
+    "aggregation_accuracy": 1.0,
+    "clarification_accuracy": 1.0,
+    "analytical_answer_accuracy": 1.0,
+    "unsupported_rejection_rate": 1.0,
+    "provider_error_rate": 0.0,
+    "avg_tokens_per_task": 1200.0,
+    "avg_cost_usd_per_task": "0.000765",
+    "avg_response_seconds": 0.033,
+    "model_calls": 54
+  },
+  "cases": [
+    {
+      "id": "sales-total",
+      "status": "answered"
+    },
+    {
+      "id": "sales-by-region",
+      "status": "answered"
+    },
+    {
+      "id": "sales-top",
+      "status": "answered"
+    },
+    {
+      "id": "sales-ambiguous",
+      "status": "needs_clarification"
+    },
+    {
+      "id": "sales-forecast",
+      "status": "unsupported"
+    },
+    {
+      "id": "sales-dashboard",
+      "status": "ready"
+    },
+    {
+      "id": "dist-total",
+      "status": "answered"
+    },
+    {
+      "id": "dist-avg",
+      "status": "answered"
+    },
+    {
+      "id": "dist-by-route",
+      "status": "answered"
+    },
+    {
+      "id": "dist-ambiguous",
+      "status": "needs_clarification"
+    },
+    {
+      "id": "dist-predict",
+      "status": "unsupported"
+    },
+    {
+      "id": "dist-dashboard",
+      "status": "ready"
+    },
+    {
+      "id": "inv-total",
+      "status": "answered"
+    },
+    {
+      "id": "inv-by-wh",
+      "status": "answered"
+    },
+    {
+      "id": "inv-top",
+      "status": "answered"
+    },
+    {
+      "id": "inv-ambiguous",
+      "status": "needs_clarification"
+    },
+    {
+      "id": "inv-reorder",
+      "status": "unsupported"
+    },
+    {
+      "id": "inv-dashboard",
+      "status": "ready"
+    },
+    {
+      "id": "fin-total",
+      "status": "answered"
+    },
+    {
+      "id": "fin-by-cat",
+      "status": "answered"
+    },
+    {
+      "id": "fin-min",
+      "status": "answered"
+    },
+    {
+      "id": "fin-ambiguous",
+      "status": "needs_clarification"
+    },
+    {
+      "id": "fin-forecast",
+      "status": "unsupported"
+    },
+    {
+      "id": "fin-dashboard",
+      "status": "ready"
+    },
+    {
+      "id": "hr-total",
+      "status": "answered"
+    },
+    {
+      "id": "hr-by-dept",
+      "status": "answered"
+    },
+    {
+      "id": "hr-top",
+      "status": "answered"
+    },
+    {
+      "id": "hr-ambiguous",
+      "status": "needs_clarification"
+    },
+    {
+      "id": "hr-attrition",
+      "status": "unsupported"
+    },
+    {
+      "id": "hr-dashboard",
+      "status": "ready"
+    },
+    {
+      "id": "cust-total",
+      "status": "answered"
+    },
+    {
+      "id": "cust-avg",
+      "status": "answered"
+    },
+    {
+      "id": "cust-by-seg",
+      "status": "answered"
+    },
+    {
+      "id": "cust-ambiguous",
+      "status": "needs_clarification"
+    },
+    {
+      "id": "cust-churn",
+      "status": "unsupported"
+    },
+    {
+      "id": "cust-dashboard",
+      "status": "ready"
+    }
+  ]
+}

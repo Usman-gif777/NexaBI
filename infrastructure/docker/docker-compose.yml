@@ -1,0 +1,43 @@
+# UNTESTED: written without a Docker daemon available. Run `docker compose config` first, then build and check
+# the logs. Only Caddy publishes ports; PostgreSQL and the app stay on the internal network.
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: nexabi
+      POSTGRES_USER: nexabi
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nexabi -d nexabi"]
+      interval: 5s
+      retries: 10
+  app:
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/backend.Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      DATABASE_URL: postgresql+psycopg://nexabi:${POSTGRES_PASSWORD}@db:5432/nexabi
+      AUTH_SETUP_TOKEN: ${AUTH_SETUP_TOKEN:?set AUTH_SETUP_TOKEN}
+      PUBLIC_BASE_URL: https://${NEXABI_DOMAIN}
+      TRUSTED_PROXY_HOPS: "1"
+      SECRET_KEY_FILE: /data/secret.key
+    volumes: [uploads:/data]
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on: [app]
+    ports: ["80:80", "443:443"]
+    environment:
+      NEXABI_DOMAIN: ${NEXABI_DOMAIN:?set NEXABI_DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+volumes:
+  pgdata:
+  uploads:
+  caddy_data:

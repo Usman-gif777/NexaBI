@@ -1,0 +1,14 @@
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+dist/
+build/
+storage/
+.env
+backend/.env
+*.db
+src-tauri/target/
+src-tauri/binaries/
+.pytest_cache/
+.ruff_cache/
