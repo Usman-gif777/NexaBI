@@ -13,3 +13,4 @@ FastAPI + React, SQLite for one person or PostgreSQL for a team. Desktop shell (
 
 Status and limits: see chapter 16 of the user manual. Dashboard templates live in
 `backend/app/modules/dashboard_engine/templates/`.
+# NexaBI
